@@ -91,6 +91,13 @@ for (const file of publicHtmlFiles) {
 }
 
 const uploadScript = await readText("static/js/upload-seminar.js");
+for (const page of ["upload-seminar", "edit-seminar", "edit-publication", "edit-team"]) {
+  const html = await readText(`${page}/index.html`);
+  const helperIndex = html.indexOf("/static/js/issue-language.js");
+  if (helperIndex < 0 || helperIndex > html.indexOf(`/static/js/${page}.js`)) {
+    fail(`${page}/index.html must load issue-language.js before its form script.`);
+  }
+}
 if (!uploadScript.includes('var repoName = "vie-group-content";')) {
   fail("upload-seminar.js must open issues in vie-group-content.");
 }

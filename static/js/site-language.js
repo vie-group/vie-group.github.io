@@ -70,6 +70,7 @@
     "Ready.": "就绪。",
     "Edit Seminar": "编辑组会",
     "Choose one published seminar, edit the full desired metadata and links, then open a pre-filled GitHub issue in the VIE content repository.": "请选择一条已发布组会记录，编辑完整的目标元数据和链接，然后打开一个预填好的 GitHub Issue 提交到 VIE 内容仓库。",
+    "Changing the date automatically updates the seminar ID and local attachment directories and dated filenames. Keep the existing material links; no re-upload is needed.": "修改日期后，组会编号、本仓库附件目录和文件名中的旧组会日期会自动同步更新。保留现有材料链接即可，无需重新上传。",
     "Find Seminar": "查找组会",
     "Seminar Record": "组会记录",
     "Loading seminar records...": "正在加载组会记录...",

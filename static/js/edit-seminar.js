@@ -2,6 +2,7 @@
   var repoOwner = "vie-group";
   var repoName = "vie-group-content";
   var issueLabel = "seminar-edit";
+  var issueLanguage = window.VIEIssueLanguage || { text: function (value) { return value; }, template: function (value) { return value; } };
   var defaultSource = {
     dataBaseUrl: "https://vie-group.github.io/vie-group-content/data/",
     assetBaseUrl: "https://vie-group.github.io/vie-group-content/",
@@ -57,11 +58,11 @@
   }
 
   function field(label, value) {
-    return "### " + label + "\n" + clean(value) + "\n";
+    return "### " + issueLanguage.text(label) + "\n" + clean(value) + "\n";
   }
 
   function attachmentField(label, text) {
-    return "### " + label + "\n<!-- " + clean(text) + " -->\n";
+    return "### " + issueLanguage.text(label) + "\n<!-- " + clean(issueLanguage.text(text)) + " -->\n";
   }
 
   function recordLabel(record) {
@@ -220,7 +221,7 @@
 
   function issueBody(data) {
     return [
-      "### How to edit\n1. Keep the Original Seminar ID unchanged.\n2. Date, Speaker, and Title are required and may be changed.\n3. URL fields below are the full desired final values: keep a URL/path to retain it, or leave it blank to clear it.\n4. To replace image, paper, or slides with a local file, drag the file into the matching Attachment section below. The uploaded attachment overrides the URL field and will be copied into the content repository.\n",
+      issueLanguage.template("### How to edit\n1. Keep the Original Seminar ID input unchanged so the workflow can find the record.\n2. Date, Speaker, and Title are required and may be changed. Changing Date automatically updates the stored seminar ID and local attachment directories/dated filenames; keep the existing material links.\n3. URL fields below are the full desired final values: keep a URL/path to retain it, or leave it blank to clear it.\n4. To replace image, paper, or slides with a local file, drag the file into the matching Attachment section below. The uploaded attachment overrides the URL field and will be copied into the content repository.\n"),
       field("Original Seminar ID", data.id),
       field("Date", data.date),
       field("Speaker", data.speaker),
@@ -235,13 +236,13 @@
       field("Video URL", data.videoUrl),
       field("Tags", data.tags),
       field("Abstract", data.abstract),
-      field("Edit Note", "Generated from https://www.vie.group/edit-seminar/.")
+      field("Edit Note", issueLanguage.text("Generated from https://www.vie.group/edit-seminar/."))
     ].join("\n");
   }
 
   function buildIssueUrl(data) {
     var params = new URLSearchParams();
-    params.set("title", "[Edit Seminar] " + data.id);
+    params.set("title", issueLanguage.text("[Edit Seminar]") + " " + data.id);
     params.set("body", issueBody(data));
     params.set("labels", issueLabel);
     return "https://github.com/" + repoOwner + "/" + repoName + "/issues/new?" + params.toString();
@@ -290,7 +291,10 @@
       seminars = (await loadSeminars()).sort(function (a, b) {
         return String(b.date || "").localeCompare(String(a.date || ""));
       });
-      renderOptions(requestedId);
+      var requestedRecord = seminars.find(function (record) {
+        return record.id === requestedId || (record.previousIds || []).indexOf(requestedId) !== -1;
+      });
+      renderOptions(requestedRecord ? requestedRecord.id : requestedId);
       if (requestedId && !$("seminar-select").value) {
         setStatus("Seminar id not found: " + requestedId, "error");
       } else if (!requestedId) {

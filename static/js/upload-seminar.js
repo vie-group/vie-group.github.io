@@ -2,6 +2,7 @@
   var repoOwner = "vie-group";
   var repoName = "vie-group-content";
   var issueLabel = "seminar-submission";
+  var issueLanguage = window.VIEIssueLanguage || { text: function (value) { return value; }, template: function (value) { return value; } };
 
   function $(id) {
     return document.getElementById(id);
@@ -28,13 +29,13 @@
 
   function field(label, value, placeholder) {
     var body = clean(value);
-    if (!body && placeholder) body = "<!-- " + clean(placeholder) + " -->";
-    return "### " + label + "\n" + body + "\n";
+    if (!body && placeholder) body = "<!-- " + clean(issueLanguage.text(placeholder)) + " -->";
+    return "### " + issueLanguage.text(label) + "\n" + body + "\n";
   }
 
   function issueBody(data) {
     var sections = [
-      "### How to submit\n1. Keep the seminar metadata below.\n2. If a URL is already listed, no upload is needed for that item.\n3. Drag local image/PPT/PDF files into the attachment section shown below. GitHub will insert an upload link there.\n4. Click Submit new issue. The workflow will copy GitHub attachments into the VIE content repository.\n",
+      issueLanguage.template("### How to submit\n1. Keep the seminar metadata below.\n2. If a URL is already listed, no upload is needed for that item.\n3. Drag local image/PPT/PDF files into the attachment section shown below. GitHub will insert an upload link there.\n4. Click Submit new issue. The workflow will copy GitHub attachments into the VIE content repository.\n"),
       field("Date", data.date),
       field("Speaker", data.speaker),
       field("Title", data.title)
@@ -47,13 +48,13 @@
     if (!data.slidesUrl) sections.push(field("Slides Attachment", "", "Drag the seminar PPT/PDF below this line."));
     if (data.tags) sections.push(field("Tags", data.tags));
     if (data.abstract) sections.push(field("Abstract", data.abstract));
-    sections.push("### Submission Note\nGenerated from https://www.vie.group/upload-seminar/.\n");
+    sections.push(issueLanguage.template("### Submission Note\nGenerated from https://www.vie.group/upload-seminar/.\n"));
     return sections.join("\n");
   }
 
   function buildIssueUrl(data) {
     var params = new URLSearchParams();
-    params.set("title", "[Seminar] " + data.date + " " + data.speaker + " - " + data.title);
+    params.set("title", issueLanguage.text("[Seminar]") + " " + data.date + " " + data.speaker + " - " + data.title);
     params.set("body", issueBody(data));
     params.set("labels", issueLabel);
     return "https://github.com/" + repoOwner + "/" + repoName + "/issues/new?" + params.toString();
