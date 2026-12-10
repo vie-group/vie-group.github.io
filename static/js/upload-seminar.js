@@ -41,7 +41,7 @@
       field("Title", data.title)
     ];
     if (data.imageUrl) sections.push(field("Image URL", data.imageUrl));
-    if (data.paperUrl) sections.push(field("Paper URL", data.paperUrl));
+    sections.push(field("Paper URL", data.paperUrl, "Paste the paper URL below this line, or leave it blank to upload a PDF under Paper Attachment."));
     if (data.slidesUrl) sections.push(field("Slides URL", data.slidesUrl));
     if (!data.imageUrl) sections.push(field("Image Attachment", "", "Drag the seminar thumbnail image below this line."));
     if (!data.paperUrl) sections.push(field("Paper Attachment", "", "If no Paper URL is available, drag the paper PDF below this line."));
