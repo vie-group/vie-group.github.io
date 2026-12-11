@@ -33,7 +33,7 @@
     "Ph.D. Student": "博士生",
     "Master Student": "硕士生",
     "Undergraduate Student": "本科生",
-    "Graduate Alumni": "研究生校友",
+    "Graduate Alumni": "研究生",
     "Undergraduate Alumni": "本科校友",
     "Alumni": "校友",
     "[edit]": "[编辑]",
